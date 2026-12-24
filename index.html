@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Piano device diagnostic</title><style>body{font:18px system-ui,sans-serif;margin:0;background:#f5f7fa;color:#172538}main{max-width:650px;margin:auto;padding:24px}section{background:white;border:1px solid #d5dce5;border-radius:12px;padding:20px;margin:16px 0}button{font:inherit;font-weight:600;padding:14px 18px;border:0;border-radius:8px;background:#126451;color:white;margin:4px;min-height:48px}button:disabled{opacity:.45}#reading{font-size:2.6rem;font-weight:700}meter{width:100%;height:24px}small{display:block;color:#475569}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}h1{font-size:1.7rem}h2{font-size:1.25rem}</style></head><body><main><h1>Piano device diagnostic</h1><p>Adult-operated engineering test. No lessons, accounts, scores, recording or audio uploads. Use one piano note at a time.</p><section><h2>1. Microphone</h2><button id="start">Enable microphone</button><button id="stop" disabled>Stop microphone</button><p id="status" role="status">Microphone off.</p><meter id="level" min="0" max=".25" value="0" aria-label="Input signal level"></meter><p id="reading">—</p><p id="detail">Play a single note after enabling the microphone.</p><small>Pitch estimates are experimental, not proof of musical performance.</small></section><section><h2>2. Note matching</h2><p>Generic test: C4, D4, E4. Play each note once, then release and let it become quiet. No timer or score.</p><button id="exercise" disabled>Start matching test</button><p id="target" role="status">Enable microphone first.</p></section><section><h2>Technical status</h2><pre id="context"></pre><small>Audio stays in transient memory on this device. The site uses no network requests from its script. Stop closes the stream. Leaving or hiding the page stops capture.</small></section><small>Diagnostic v0.1 — standalone public test; not a game.</small></main><script>
+"use strict";
+function detect(x,sr){
+ if(!Number.isFinite(sr)||sr<8000||!x||x.length<2048)return null;
+ let m=0;for(const v of x){if(!Number.isFinite(v))return null;m+=v}m/=x.length;
+ let power=0;for(const v of x)power+=(v-m)**2;
+ const rms=Math.sqrt(power/x.length);if(rms<0.008)return null;
+ const lo=Math.max(2,Math.floor(sr/1100)),hi=Math.min(Math.floor(sr/100),Math.floor(x.length/2)-1),c=new Float64Array(hi+2);
+ for(let lag=lo-1;lag<=hi+1;lag++){let a=0,b=0,d=0;for(let i=0;i<x.length-lag;i++){const u=x[i]-m,v=x[i+lag]-m;a+=u*u;b+=v*v;d+=u*v}c[lag]=d/Math.sqrt(a*b||1)}
+ let best=0;for(let i=lo;i<=hi;i++)if(c[i]>best)best=c[i];
+ if(best<0.88)return null;
+ for(let i=lo;i<=hi;i++)if(c[i]>=Math.max(0.88,best-0.035)&&c[i]>c[i-1]&&c[i]>=c[i+1]){
+ const den=c[i-1]-2*c[i]+c[i+1],offset=den?Math.max(-0.5,Math.min(0.5,0.5*(c[i-1]-c[i+1])/den)):0;
+ const hz=sr/(i+offset),n=69+12*Math.log2(hz/440),note=Math.round(n);
+ return {hz,note,cents:100*(n-note),rms,confidence:c[i]}}
+ return null
+}
+const el=id=>document.getElementById(id),names=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],name=n=>names[n%12]+(Math.floor(n/12)-1);
+let epoch=0,stream=null,ctx=null,raf=0,active=false,pending=false,exercise=false,pos=0,quiet=0,stable=0,last=null,armed=false;
+const seq=[60,62,64];
+function status(t){el("status").textContent=t}
+function controls(){el("start").disabled=active||pending;el("stop").disabled=!active&&!pending;el("exercise").disabled=!active}
+function close(){epoch++;active=false;pending=false;exercise=false;armed=false;quiet=0;stable=0;last=null;cancelAnimationFrame(raf);raf=0;const s=stream,a=ctx;stream=null;ctx=null;if(s)s.getTracks().forEach(t=>t.stop());if(a)a.close().catch(()=>{});el("level").value=0;el("reading").textContent="—";el("detail").textContent="Capture stopped.";el("target").textContent="Enable microphone first.";controls()}
+function renderContext(){el("context").textContent="Protocol: "+location.protocol+"\nSecure context: "+window.isSecureContext+"\nMicrophone API: "+(typeof navigator.mediaDevices?.getUserMedia==="function"?"available":"unavailable")+"\nAudioContext: "+(typeof AudioContext==="function"?"available":"unavailable")}
+function frame(a,b,sr,token){
+ if(token!==epoch||!active)return;
+ a.getFloatTimeDomainData(b);let sum=0;for(const v of b)sum+=v*v;let rms=Math.sqrt(sum/b.length);el("level").value=rms;
+ let p=detect(b,sr);el("reading").textContent=p?name(p.note):"—";el("detail").textContent=p?p.hz.toFixed(1)+" Hz · "+Math.round(p.cents)+" cents · tentative estimate":rms<.008?"Quiet / no note":"Signal present; pitch uncertain";
+ if(exercise){if(rms<.008){quiet++;stable=0;last=null;if(quiet>=3)armed=true}else{quiet=0;if(p&&Math.abs(p.cents)<=35){stable=p.note===last?stable+1:1;last=p.note;if(armed&&stable>=3){if(p.note===seq[pos]){pos++;armed=false;stable=0;if(pos===seq.length){exercise=false;el("target").textContent="Matching test complete — unscored."}else el("target").textContent="Matched. Release, then play "+name(seq[pos])}else el("target").textContent="Heard "+name(p.note)+". Release and try "+name(seq[pos])}}else{stable=0;last=null}}}
+ raf=requestAnimationFrame(()=>frame(a,b,sr,token));
+}
+el("start").onclick=async()=>{if(active||pending)return;const token=++epoch;pending=true;controls();status("Requesting microphone permission…");let s=null,a=null;try{
+ if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw new Error("Secure microphone API unavailable");
+ a=new AudioContext();ctx=a;await a.resume();if(token!==epoch)return;
+ s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+ if(token!==epoch){s.getTracks().forEach(t=>t.stop());return}
+ stream=s;const analyser=a.createAnalyser();analyser.fftSize=4096;a.createMediaStreamSource(s).connect(analyser);s.getTracks().forEach(t=>t.addEventListener("ended",()=>{if(epoch===token){close();status("Microphone disconnected.")}}));
+ active=true;pending=false;controls();status("Microphone active. Sample rate: "+a.sampleRate+" Hz.");frame(analyser,new Float32Array(4096),a.sampleRate,token)
+ }catch(e){if(token===epoch){close();status("Microphone unavailable: "+(e.name||"Error")+" — "+e.message)}else{if(s)s.getTracks().forEach(t=>t.stop());if(a&&a.state!=="closed")a.close().catch(()=>{})}}};
+el("stop").onclick=()=>{close();status("Microphone stopped.")};
+el("exercise").onclick=()=>{if(!active)return;exercise=true;pos=0;quiet=0;armed=false;stable=0;last=null;el("target").textContent="Wait for quiet, then play C4 (middle C)."};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&(active||pending)){close();status("Microphone stopped when page was hidden.")}});
+window.addEventListener("pagehide",()=>{close()});renderContext();controls();
+</script></body></html>
