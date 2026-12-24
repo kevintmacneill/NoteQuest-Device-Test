@@ -1,0 +1,117 @@
+{
+  "baseline": "3cd6295c3aefacde62aa381a6d823ab8b7e51821",
+  "regression": 112,
+  "checks": 880,
+  "report": [
+    {
+      "profile": "clean",
+      "correct": 72,
+      "wrong": 0,
+      "withheld": 0,
+      "maxErrorCents": 0.08211044112630361,
+      "baselineCorrect": 72,
+      "baselineWrong": 0,
+      "baselineWithheld": 0
+    },
+    {
+      "profile": "warm",
+      "correct": 72,
+      "wrong": 0,
+      "withheld": 0,
+      "maxErrorCents": 2.0196081180780823,
+      "baselineCorrect": 72,
+      "baselineWrong": 0,
+      "baselineWithheld": 0
+    },
+    {
+      "profile": "bright",
+      "correct": 72,
+      "wrong": 0,
+      "withheld": 0,
+      "maxErrorCents": 2.0962378342534294,
+      "baselineCorrect": 72,
+      "baselineWrong": 0,
+      "baselineWithheld": 0
+    },
+    {
+      "profile": "weak",
+      "correct": 72,
+      "wrong": 0,
+      "withheld": 0,
+      "maxErrorCents": 0.8857490268776473,
+      "baselineCorrect": 72,
+      "baselineWrong": 0,
+      "baselineWithheld": 0
+    },
+    {
+      "profile": "moderate",
+      "correct": 72,
+      "wrong": 0,
+      "withheld": 0,
+      "maxErrorCents": 7.005251172217015,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "baselineWithheld": 72
+    },
+    {
+      "profile": "heavy",
+      "correct": 0,
+      "wrong": 0,
+      "withheld": 72,
+      "maxErrorCents": 0,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "baselineWithheld": 72
+    },
+    {
+      "profile": "attack",
+      "correct": 72,
+      "wrong": 0,
+      "withheld": 0,
+      "maxErrorCents": 3.146369443189485,
+      "baselineCorrect": 72,
+      "baselineWrong": 0,
+      "baselineWithheld": 0
+    },
+    {
+      "profile": "weak-noisy",
+      "correct": 72,
+      "wrong": 0,
+      "withheld": 0,
+      "maxErrorCents": 3.963307802119971,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "baselineWithheld": 72
+    },
+    {
+      "profile": "bright-noisy",
+      "correct": 72,
+      "wrong": 0,
+      "withheld": 0,
+      "maxErrorCents": 5.938599341321122,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "baselineWithheld": 72
+    },
+    {
+      "profile": "sine-noisy",
+      "correct": 72,
+      "wrong": 0,
+      "withheld": 0,
+      "maxErrorCents": 10.637372491771941,
+      "baselineCorrect": 0,
+      "baselineWrong": 0,
+      "baselineWithheld": 72
+    }
+  ],
+  "rejected": 160,
+  "totals": {
+    "correct": 648,
+    "wrong": 0,
+    "withheld": 72,
+    "baselineCorrect": 360,
+    "baselineWrong": 0,
+    "baselineWithheld": 360,
+    "maxErrorCents": 10.637372491771941
+  }
+}
