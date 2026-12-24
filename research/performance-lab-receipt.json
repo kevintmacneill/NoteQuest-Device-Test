@@ -1,0 +1,587 @@
+{
+  "version": "0.1",
+  "disposition": "SYNTHETIC_RESEARCH_ONLY",
+  "checks": 13832,
+  "generated": 1536,
+  "oracleCases": 48,
+  "examples": {
+    "perfect": {
+      "referenceBpm": 120,
+      "beatMs": 500,
+      "counts": {
+        "MATCH": 4,
+        "WRONG_PITCH": 0,
+        "MISSING": 0,
+        "EXTRA": 0,
+        "ON_TIME": 4,
+        "EARLY": 0,
+        "LATE": 0,
+        "INDETERMINATE": 0
+      },
+      "rows": [
+        {
+          "kind": "MATCH",
+          "referenceIndex": 0,
+          "eventId": "a",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 500,
+          "observedOnsetMs": 500,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 1,
+          "eventId": "b",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 1000,
+          "observedOnsetMs": 1000,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 2,
+          "eventId": "c",
+          "expectedNote": 62,
+          "observedNote": 62,
+          "expectedOnsetMs": 1500,
+          "observedOnsetMs": 1500,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 3,
+          "eventId": "d",
+          "expectedNote": 64,
+          "observedNote": 64,
+          "expectedOnsetMs": 2000,
+          "observedOnsetMs": 2000,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        }
+      ],
+      "alignmentCost": 0,
+      "alternativeMargin": 200
+    },
+    "wrong_note": {
+      "referenceBpm": 120,
+      "beatMs": 500,
+      "counts": {
+        "MATCH": 3,
+        "WRONG_PITCH": 1,
+        "MISSING": 0,
+        "EXTRA": 0,
+        "ON_TIME": 3,
+        "EARLY": 0,
+        "LATE": 0,
+        "INDETERMINATE": 0
+      },
+      "rows": [
+        {
+          "kind": "MATCH",
+          "referenceIndex": 0,
+          "eventId": "a",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 500,
+          "observedOnsetMs": 500,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 1,
+          "eventId": "b",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 1000,
+          "observedOnsetMs": 1000,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "WRONG_PITCH",
+          "referenceIndex": 2,
+          "eventId": "c",
+          "expectedNote": 62,
+          "observedNote": 63,
+          "expectedOnsetMs": 1500,
+          "observedOnsetMs": 1500,
+          "timing": null
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 3,
+          "eventId": "d",
+          "expectedNote": 64,
+          "observedNote": 64,
+          "expectedOnsetMs": 2000,
+          "observedOnsetMs": 2000,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        }
+      ],
+      "alignmentCost": 90,
+      "alternativeMargin": 110
+    },
+    "missed_note": {
+      "referenceBpm": 120,
+      "beatMs": 500,
+      "counts": {
+        "MATCH": 3,
+        "WRONG_PITCH": 0,
+        "MISSING": 1,
+        "EXTRA": 0,
+        "ON_TIME": 3,
+        "EARLY": 0,
+        "LATE": 0,
+        "INDETERMINATE": 0
+      },
+      "rows": [
+        {
+          "kind": "MATCH",
+          "referenceIndex": 0,
+          "eventId": "a",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 500,
+          "observedOnsetMs": 500,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MISSING",
+          "referenceIndex": 1,
+          "eventId": null,
+          "expectedNote": 60,
+          "observedNote": null,
+          "expectedOnsetMs": 1000,
+          "observedOnsetMs": null,
+          "timing": null
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 2,
+          "eventId": "c",
+          "expectedNote": 62,
+          "observedNote": 62,
+          "expectedOnsetMs": 1500,
+          "observedOnsetMs": 1500,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 3,
+          "eventId": "d",
+          "expectedNote": 64,
+          "observedNote": 64,
+          "expectedOnsetMs": 2000,
+          "observedOnsetMs": 2000,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        }
+      ],
+      "alignmentCost": 100,
+      "alternativeMargin": 200
+    },
+    "extra_note": {
+      "referenceBpm": 120,
+      "beatMs": 500,
+      "counts": {
+        "MATCH": 4,
+        "WRONG_PITCH": 0,
+        "MISSING": 0,
+        "EXTRA": 1,
+        "ON_TIME": 4,
+        "EARLY": 0,
+        "LATE": 0,
+        "INDETERMINATE": 0
+      },
+      "rows": [
+        {
+          "kind": "MATCH",
+          "referenceIndex": 0,
+          "eventId": "a",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 500,
+          "observedOnsetMs": 500,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "EXTRA",
+          "referenceIndex": null,
+          "eventId": "x",
+          "expectedNote": null,
+          "observedNote": 65,
+          "expectedOnsetMs": null,
+          "observedOnsetMs": 750,
+          "timing": null
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 1,
+          "eventId": "b",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 1000,
+          "observedOnsetMs": 1000,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 2,
+          "eventId": "c",
+          "expectedNote": 62,
+          "observedNote": 62,
+          "expectedOnsetMs": 1500,
+          "observedOnsetMs": 1500,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 3,
+          "eventId": "d",
+          "expectedNote": 64,
+          "observedNote": 64,
+          "expectedOnsetMs": 2000,
+          "observedOnsetMs": 2000,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        }
+      ],
+      "alignmentCost": 100,
+      "alternativeMargin": 140
+    },
+    "timing": {
+      "referenceBpm": 120,
+      "beatMs": 500,
+      "counts": {
+        "MATCH": 4,
+        "WRONG_PITCH": 0,
+        "MISSING": 0,
+        "EXTRA": 0,
+        "ON_TIME": 1,
+        "EARLY": 1,
+        "LATE": 1,
+        "INDETERMINATE": 1
+      },
+      "rows": [
+        {
+          "kind": "MATCH",
+          "referenceIndex": 0,
+          "eventId": "a",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 500,
+          "observedOnsetMs": 390,
+          "timing": {
+            "classification": "EARLY",
+            "offsetMs": -110,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 1,
+          "eventId": "b",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 1000,
+          "observedOnsetMs": 1110,
+          "timing": {
+            "classification": "LATE",
+            "offsetMs": 110,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 2,
+          "eventId": "c",
+          "expectedNote": 62,
+          "observedNote": 62,
+          "expectedOnsetMs": 1500,
+          "observedOnsetMs": 1500,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 0,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 3,
+          "eventId": "d",
+          "expectedNote": 64,
+          "observedNote": 64,
+          "expectedOnsetMs": 2000,
+          "observedOnsetMs": 2075,
+          "timing": {
+            "classification": "INDETERMINATE",
+            "offsetMs": 75,
+            "uncertaintyMs": 10
+          }
+        }
+      ],
+      "alignmentCost": 59,
+      "alternativeMargin": 178
+    },
+    "empty_complete": {
+      "referenceBpm": 120,
+      "beatMs": 500,
+      "counts": {
+        "MATCH": 0,
+        "WRONG_PITCH": 0,
+        "MISSING": 4,
+        "EXTRA": 0,
+        "ON_TIME": 0,
+        "EARLY": 0,
+        "LATE": 0,
+        "INDETERMINATE": 0
+      },
+      "rows": [
+        {
+          "kind": "MISSING",
+          "referenceIndex": 0,
+          "eventId": null,
+          "expectedNote": 60,
+          "observedNote": null,
+          "expectedOnsetMs": 500,
+          "observedOnsetMs": null,
+          "timing": null
+        },
+        {
+          "kind": "MISSING",
+          "referenceIndex": 1,
+          "eventId": null,
+          "expectedNote": 60,
+          "observedNote": null,
+          "expectedOnsetMs": 1000,
+          "observedOnsetMs": null,
+          "timing": null
+        },
+        {
+          "kind": "MISSING",
+          "referenceIndex": 2,
+          "eventId": null,
+          "expectedNote": 62,
+          "observedNote": null,
+          "expectedOnsetMs": 1500,
+          "observedOnsetMs": null,
+          "timing": null
+        },
+        {
+          "kind": "MISSING",
+          "referenceIndex": 3,
+          "eventId": null,
+          "expectedNote": 64,
+          "observedNote": null,
+          "expectedOnsetMs": 2000,
+          "observedOnsetMs": null,
+          "timing": null
+        }
+      ],
+      "alignmentCost": 400,
+      "alternativeMargin": null
+    },
+    "all_late": {
+      "referenceBpm": 120,
+      "beatMs": 500,
+      "counts": {
+        "MATCH": 4,
+        "WRONG_PITCH": 0,
+        "MISSING": 0,
+        "EXTRA": 0,
+        "ON_TIME": 0,
+        "EARLY": 0,
+        "LATE": 4,
+        "INDETERMINATE": 0
+      },
+      "rows": [
+        {
+          "kind": "MATCH",
+          "referenceIndex": 0,
+          "eventId": "a",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 500,
+          "observedOnsetMs": 620,
+          "timing": {
+            "classification": "LATE",
+            "offsetMs": 120,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 1,
+          "eventId": "b",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 1000,
+          "observedOnsetMs": 1120,
+          "timing": {
+            "classification": "LATE",
+            "offsetMs": 120,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 2,
+          "eventId": "c",
+          "expectedNote": 62,
+          "observedNote": 62,
+          "expectedOnsetMs": 1500,
+          "observedOnsetMs": 1620,
+          "timing": {
+            "classification": "LATE",
+            "offsetMs": 120,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 3,
+          "eventId": "d",
+          "expectedNote": 64,
+          "observedNote": 64,
+          "expectedOnsetMs": 2000,
+          "observedOnsetMs": 2120,
+          "timing": {
+            "classification": "LATE",
+            "offsetMs": 120,
+            "uncertaintyMs": 0
+          }
+        }
+      ],
+      "alignmentCost": 96,
+      "alternativeMargin": 176
+    },
+    "timing_boundary": {
+      "referenceBpm": 120,
+      "beatMs": 500,
+      "counts": {
+        "MATCH": 4,
+        "WRONG_PITCH": 0,
+        "MISSING": 0,
+        "EXTRA": 0,
+        "ON_TIME": 4,
+        "EARLY": 0,
+        "LATE": 0,
+        "INDETERMINATE": 0
+      },
+      "rows": [
+        {
+          "kind": "MATCH",
+          "referenceIndex": 0,
+          "eventId": "a",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 500,
+          "observedOnsetMs": 575,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 75,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 1,
+          "eventId": "b",
+          "expectedNote": 60,
+          "observedNote": 60,
+          "expectedOnsetMs": 1000,
+          "observedOnsetMs": 1075,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 75,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 2,
+          "eventId": "c",
+          "expectedNote": 62,
+          "observedNote": 62,
+          "expectedOnsetMs": 1500,
+          "observedOnsetMs": 1575,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 75,
+            "uncertaintyMs": 0
+          }
+        },
+        {
+          "kind": "MATCH",
+          "referenceIndex": 3,
+          "eventId": "d",
+          "expectedNote": 64,
+          "observedNote": 64,
+          "expectedOnsetMs": 2000,
+          "observedOnsetMs": 2075,
+          "timing": {
+            "classification": "ON_TIME",
+            "offsetMs": 75,
+            "uncertaintyMs": 0
+          }
+        }
+      ],
+      "alignmentCost": 60,
+      "alternativeMargin": 185
+    }
+  }
+}
