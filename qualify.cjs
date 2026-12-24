@@ -15,10 +15,11 @@ async function qualify(source){
  class Audio {constructor(){this.currentTime=0;this.state="suspended";this.sampleRate=48000;this.closes=0;this.oscs=[];this.destination={};contexts.push(this)}async resume(){this.state="running"}async close(){this.closes++;this.state="closed"}createAnalyser(){return {getFloatTimeDomainData(b){reads++;b.set(data)}}}createMediaStreamSource(){return {connect(){}}}createOscillator(){const o={starts:0,stops:[],frequency:{setValueAtTime(v){o.hz=v}},connect(){},disconnect(){o.disconnected=true},start(t){o.starts++;o.startTime=t},stop(t){o.stops.push(t)}};this.oscs.push(o);return o}createGain(){return {gain:{setValueAtTime(){},linearRampToValueAtTime(){}},connect(){},disconnect(){}}}}
  const win={isSecureContext:secure,addEventListener:(k,fn)=>wevents[k]=fn};
  new Function("document","window","navigator","location","AudioContext","requestAnimationFrame","cancelAnimationFrame",raw)(doc,win,nav,{protocol:secure?"https:":"content:"},Audio,fn=>{frames.set(++frameId,fn);return frameId},id=>frames.delete(id));
- function tick(n,dt=.09){data=samples(n);contexts.at(-1).currentTime+=dt;const callbacks=[...frames.values()];frames.clear();callbacks.forEach(fn=>fn())}
+ function tick(n,dt=.09){data=n instanceof Float32Array?n:samples(n);contexts.at(-1).currentTime+=dt;const callbacks=[...frames.values()];frames.clear();callbacks.forEach(fn=>fn())}
  return {el,doc,events,wevents,tracks,contexts,frames,tick,reads:()=>reads,resolve:()=>resolvePermission()};
  }
- const a=make();await a.el("start").onclick();assert(a.el("status").textContent.includes("active"),"start");assert(!a.el("exercise").disabled,"exercise available");
+ async function startReady(a){await a.el("start").onclick();for(let i=0;i<14;i++)a.tick(null)}
+ const a=make();await startReady(a);assert(a.el("status").textContent.includes("active"),"start");assert(!a.el("exercise").disabled,"exercise available");
  a.el("exercise").onclick();const play=(n,k=3,dt=.09)=>{for(let i=0;i<k;i++)a.tick(n,dt)};
  play(60,4);assert(a.el("target").textContent.includes("C4"),"no quiet no match");
  play(null);const count=a.reads();play(60,3,.001);assert(a.reads()===count,"skip overlapping windows");assert(a.el("target").textContent.includes("C4"),"overlap cannot progress");
@@ -33,9 +34,9 @@ async function qualify(source){
  const late=make({permission:"pending"});let p=late.el("start").onclick();await Promise.resolve();await Promise.resolve();late.el("stop").onclick();late.resolve();await p;assert(late.tracks[0].stops===1&&late.contexts[0].closes===1&&late.frames.size===0,"late permission cleanup");
  const hidden=make();await hidden.el("start").onclick();hidden.doc.hidden=true;hidden.events.visibilitychange();assert(hidden.tracks[0].stops===1&&hidden.frames.size===0,"hidden cleanup");
  const ended=make();await ended.el("start").onclick();ended.tracks[0].ended();assert(ended.frames.size===0&&ended.contexts[0].closes===1,"ended cleanup");
- const gap=make();await gap.el("start").onclick();gap.el("exercise").onclick();for(let i=0;i<3;i++)gap.tick(null);gap.tick(60,.5);for(let i=0;i<4;i++)gap.tick(60);assert(gap.el("target").textContent.includes("C4"),"sampling gap disarms");
+ const gap=make();await startReady(gap);gap.el("exercise").onclick();for(let i=0;i<3;i++)gap.tick(null);gap.tick(60,.5);for(let i=0;i<4;i++)gap.tick(60);assert(gap.el("target").textContent.includes("C4"),"sampling gap disarms");
  const suspend=make();await suspend.el("start").onclick();suspend.contexts[0].state="suspended";suspend.tick(60);assert(suspend.frames.size===0&&suspend.tracks[0].stops===1,"suspension cleanup");
- const echo=make();await echo.el("start").onclick();echo.el("echo").onclick();
+ const echo=make();await startReady(echo);echo.el("echo").onclick();
  const ec=echo.contexts[0],step=(n,k=3,dt=.09)=>{for(let i=0;i<k;i++)echo.tick(n,dt)};
  assert(ec.oscs.length===1&&ec.oscs[0].starts===1&&Math.abs(ec.oscs[0].hz-261.625565)<.001,"first model");
  assert(echo.el("exercise").disabled&&echo.el("model").disabled,"model locks mode and replay");
@@ -50,8 +51,36 @@ async function qualify(source){
  step(62,12);step(null);step(62);assert(echo.el("echoStatus").textContent.includes("for E4"),"second echo matched");
  echo.el("model").onclick();step(64,12);step(null);step(64);assert(echo.el("echoStatus").textContent.includes("complete")&&echo.el("model").disabled,"echo complete");
  echo.el("echo").onclick();assert(ec.oscs.length===4,"restart after finish");echo.el("stop").onclick();assert(ec.oscs[3].disconnected&&ec.oscs[3].stops.length===2&&echo.tracks[0].stops===1&&echo.frames.size===0,"stop during model");
- const hideEcho=make();await hideEcho.el("start").onclick();hideEcho.el("echo").onclick();hideEcho.doc.hidden=true;hideEcho.events.visibilitychange();assert(hideEcho.contexts[0].oscs[0].disconnected&&hideEcho.frames.size===0,"hide during model");
- const replay=make();await replay.el("start").onclick();replay.el("echo").onclick();for(let i=0;i<12;i++)replay.tick(60);for(let i=0;i<3;i++)replay.tick(null);replay.el("model").onclick();assert(replay.contexts[0].oscs.length===2,"replay allowed after guard");for(let i=0;i<12;i++)replay.tick(60);assert(!replay.el("echoStatus").textContent.includes("Matched"),"replay clears quiet evidence");
+ const hideEcho=make();await startReady(hideEcho);hideEcho.el("echo").onclick();hideEcho.doc.hidden=true;hideEcho.events.visibilitychange();assert(hideEcho.contexts[0].oscs[0].disconnected&&hideEcho.frames.size===0,"hide during model");
+ const replay=make();await startReady(replay);replay.el("echo").onclick();for(let i=0;i<12;i++)replay.tick(60);for(let i=0;i<3;i++)replay.tick(null);replay.el("model").onclick();assert(replay.contexts[0].oscs.length===2,"replay allowed after guard");for(let i=0;i<12;i++)replay.tick(60);assert(!replay.el("echoStatus").textContent.includes("Matched"),"replay clears quiet evidence");
+ const calibration=make();await calibration.el("start").onclick();
+ assert(calibration.el("exercise").disabled&&calibration.el("echo").disabled,"startup calibration blocks exercises");
+ calibration.el("exercise").onclick();calibration.el("echo").onclick();assert(calibration.contexts[0].oscs.length===0,"direct calls cannot bypass");
+ const noise=(level,seed)=>{let s=seed;return Float32Array.from({length:4096},()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return level*Math.sqrt(3)*(s/4294967296*2-1)})};
+ for(let i=0;i<14;i++)calibration.tick(noise(.012,i+1));
+ assert(!calibration.el("exercise").disabled&&calibration.el("calStatus").textContent.includes("Room calibrated"),"stable non-tonal noise calibrates");
+ const floorText=calibration.el("calStatus").textContent;calibration.el("exercise").onclick();
+ for(let i=0;i<3;i++)calibration.tick(noise(.012,i+31));
+ for(let i=0;i<5;i++)calibration.tick(samples(60,48000,.025));
+ assert(calibration.el("target").textContent.includes("C4"),"low signal below calibrated note floor");
+ for(let i=0;i<3;i++){const bg=noise(.012,i+71),note=samples(60,48000,.18);calibration.tick(Float32Array.from(note,(v,j)=>v+bg[j]))}
+ assert(calibration.el("target").textContent.includes("D4"),"strong correct note with calibrated background");
+ assert(calibration.el("calStatus").textContent===floorText,"calibration frozen during exercise");
+ calibration.el("recalibrate").onclick();assert(calibration.el("exercise").disabled&&calibration.el("target").textContent==="Calibrate before starting.","recalibration clears exercise");
+ for(let i=0;i<60;i++)calibration.tick(60);
+ assert(calibration.el("exercise").disabled&&calibration.el("calStatus").textContent.includes("not ready"),"tonal calibration times out closed");
+ calibration.el("recalibrate").onclick();for(let i=0;i<14;i++)calibration.tick(null);
+ assert(!calibration.el("exercise").disabled,"quiet retry recovers");
+ calibration.el("echo").onclick();calibration.el("recalibrate").onclick();
+ assert(calibration.el("recalibrate").disabled&&calibration.contexts[0].oscs.length===1,"no calibration during demonstration");
+ calibration.el("stop").onclick();assert(calibration.el("exercise").disabled&&calibration.el("calStatus").textContent.includes("starts after"),"stop resets calibration");
+ const loud=make();await loud.el("start").onclick();for(let i=0;i<60;i++)loud.tick(noise(.04,i+1));assert(loud.el("exercise").disabled&&loud.el("calStatus").textContent.includes("not ready"),"loud room fails closed");
+ const weak=make();await weak.el("start").onclick();for(let i=0;i<60;i++)weak.tick(samples(60,48000,.004));assert(weak.el("exercise").disabled&&weak.el("calStatus").textContent.includes("not ready"),"quiet tonal room fails closed");
+ const gapCal=make();await gapCal.el("start").onclick();for(let i=0;i<8;i++)gapCal.tick(null);gapCal.tick(null,.4);for(let i=0;i<6;i++)gapCal.tick(null);assert(gapCal.el("exercise").disabled,"gap resets calibration collection");for(let i=0;i<8;i++)gapCal.tick(null);assert(!gapCal.el("exercise").disabled,"fresh contiguous window qualifies");
+ const dcTone=make();await dcTone.el("start").onclick();for(let i=0;i<60;i++)dcTone.tick(Float32Array.from(samples(60,48000,.004),v=>v+.25));assert(dcTone.el("exercise").disabled&&dcTone.el("calStatus").textContent.includes("not ready"),"DC-offset quiet tonal room fails closed");
+ const clipCal=make();await clipCal.el("start").onclick();for(let i=0;i<60;i++){const x=new Float32Array(4096);x[0]=1;clipCal.tick(x)}assert(clipCal.el("exercise").disabled&&clipCal.el("calStatus").textContent.includes("not ready"),"clipped calibration fails closed");
+ const floorClip=make();await floorClip.el("start").onclick();for(let i=0;i<14;i++)floorClip.tick(noise(.012,i+101));floorClip.el("exercise").onclick();for(let i=0;i<3;i++){const x=new Float32Array(4096);x[0]=1;floorClip.tick(x)}for(let i=0;i<5;i++)floorClip.tick(60);assert(floorClip.el("target").textContent.includes("C4"),"clipping cannot count as quiet");for(let i=0;i<3;i++)floorClip.tick(noise(.012,i+200));for(let i=0;i<3;i++)floorClip.tick(60);assert(floorClip.el("target").textContent.includes("D4"),"valid quiet recovers after clipping");
+ const hideCal=make();await hideCal.el("start").onclick();hideCal.doc.hidden=true;hideCal.events.visibilitychange();assert(hideCal.tracks[0].stops===1&&hideCal.frames.size===0&&hideCal.el("exercise").disabled,"hide during calibration");
  return checks;
 }
 if(typeof module!=="undefined"&&require.main===module){const fs=require("node:fs");qualify(fs.readFileSync(process.argv[2]||"index.html","utf8")).then(n=>console.log(n+" checks passed")).catch(e=>{console.error(e);process.exitCode=1})}

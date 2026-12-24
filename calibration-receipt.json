@@ -1,0 +1,11 @@
+{
+  "version": "0.5",
+  "baseline": "8c78c742e6abddf8e5c79a8dac1628af43fa6f61",
+  "authorChecks": 132,
+  "adaptedPredecessorAssertions": 112,
+  "newCalibrationAssertions": 20,
+  "pitchDetectorSource": "unchanged from v0.4",
+  "v04StressAssertions": "880 historical, not rerun",
+  "realDevice": "NOT_RUN",
+  "independentReview": "NOT_RUN"
+}
