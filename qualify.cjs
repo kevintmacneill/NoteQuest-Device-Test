@@ -81,6 +81,36 @@ async function qualify(source){
  const clipCal=make();await clipCal.el("start").onclick();for(let i=0;i<60;i++){const x=new Float32Array(4096);x[0]=1;clipCal.tick(x)}assert(clipCal.el("exercise").disabled&&clipCal.el("calStatus").textContent.includes("not ready"),"clipped calibration fails closed");
  const floorClip=make();await floorClip.el("start").onclick();for(let i=0;i<14;i++)floorClip.tick(noise(.012,i+101));floorClip.el("exercise").onclick();for(let i=0;i<3;i++){const x=new Float32Array(4096);x[0]=1;floorClip.tick(x)}for(let i=0;i<5;i++)floorClip.tick(60);assert(floorClip.el("target").textContent.includes("C4"),"clipping cannot count as quiet");for(let i=0;i<3;i++)floorClip.tick(noise(.012,i+200));for(let i=0;i<3;i++)floorClip.tick(60);assert(floorClip.el("target").textContent.includes("D4"),"valid quiet recovers after clipping");
  const hideCal=make();await hideCal.el("start").onclick();hideCal.doc.hidden=true;hideCal.events.visibilitychange();assert(hideCal.tracks[0].stops===1&&hideCal.frames.size===0&&hideCal.el("exercise").disabled,"hide during calibration");
+ const rep=make();await startReady(rep);rep.el("strikes").onclick();
+ const repeat=(n,k=3,dt=.09)=>{for(let i=0;i<k;i++)rep.tick(n,dt)};
+ const countAt=n=>rep.el("strikeStatus").textContent.startsWith(n+" / 5");
+ assert(countAt(0),"repeat start");
+ repeat(60,8);assert(countAt(0),"already sounding cannot start");
+ repeat(null);repeat(60);assert(countAt(1),"first C strike");
+ repeat(60,12);assert(countAt(1),"held C cannot count twice");
+ for(const amp of [.12,.07,.025,.009,.004,.002])for(let i=0;i<3;i++)rep.tick(samples(60,48000,amp));
+ repeat(60,6);assert(countAt(1),"low tonal decay cannot count as quiet");
+ repeat(null);assert(rep.el("strikeDetail").textContent.includes("uncertain"),"weak decay span remains uncertain");
+ repeat(60);assert(countAt(2),"second C after quiet");
+ repeat(60,4);repeat(null,2);assert(!rep.el("strikeDetail").textContent.includes("not key hold time"),"no span reported before quiet confirmed");
+ repeat(null,1);assert(rep.el("strikeDetail").textContent.includes("not key hold time"),"truthful tentative span after quiet");
+ repeat(63);assert(countAt(2)&&rep.el("strikeStatus").textContent.includes("Heard D♯4"),"wrong pitch rejected");
+ repeat(62,5);assert(countAt(2),"wrong pitch requires quiet");
+ repeat(null);repeat(62);assert(countAt(3),"first D");
+ repeat(null,2);repeat(62,6);assert(countAt(3),"short quiet cannot rearm");
+ repeat(null);repeat(62);assert(countAt(4),"second D");
+ repeat(null);repeat(60);assert(countAt(5)&&!rep.el("strikeStatus").textContent.includes("complete"),"final strike awaits quiet");
+ repeat(null);assert(countAt(5)&&rep.el("strikeStatus").textContent.includes("complete"),"complete only after quiet");
+ repeat(60,6);assert(countAt(5),"completed test no extra counts");
+ rep.el("strikes").onclick();assert(countAt(0),"restart fresh");
+ repeat(null);repeat(60,2);rep.tick(60,.5);repeat(60,6);assert(countAt(0),"gap invalidates pending candidate");
+ repeat(null);repeat(60,2);repeat(60,5,.001);assert(countAt(0),"overlap cannot confirm strike");
+ repeat(60,1);assert(countAt(1),"fresh third observation confirms");
+ repeat(null);repeat(62,1);repeat(60,5);assert(countAt(1),"pitch change before confirmation requires quiet");
+ repeat(null);repeat(60);assert(countAt(2),"fresh retry");
+ rep.el("exercise").onclick();assert(rep.el("strikeStatus").textContent.includes("not active"),"other mode cancels strike evidence");
+ rep.el("strikes").onclick();rep.el("recalibrate").onclick();assert(rep.el("strikes").disabled&&rep.el("strikeStatus").textContent.includes("Calibrate"),"recalibration cancels");
+ for(let i=0;i<14;i++)rep.tick(null);rep.el("strikes").onclick();rep.doc.hidden=true;rep.events.visibilitychange();assert(rep.el("strikes").disabled&&rep.frames.size===0&&rep.el("strikeStatus").textContent.includes("Enable"),"hide cancels");
  return checks;
 }
 if(typeof module!=="undefined"&&require.main===module){const fs=require("node:fs");qualify(fs.readFileSync(process.argv[2]||"index.html","utf8")).then(n=>console.log(n+" checks passed")).catch(e=>{console.error(e);process.exitCode=1})}
