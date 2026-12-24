@@ -1,0 +1,1987 @@
+{
+  "baseline": "2683ad9ac5d40d4452882f4d3a7b2b9fb4e246bf",
+  "index": "ece4711e9d7c55617ef2514ba53075c0a3044397",
+  "disposition": "RESEARCH_ONLY_NOT_QUALIFIED",
+  "summary": [
+    {
+      "mode": "energy",
+      "checks": 114,
+      "passed": 114,
+      "failed": [],
+      "aligned": 48,
+      "challengeTotals": {
+        "arbitrary-phase/soft-restrike": {
+          "total": 24,
+          "correct": 2
+        },
+        "amplitude-jump-without-new-key-strike": {
+          "total": 2,
+          "correct": 0
+        }
+      }
+    },
+    {
+      "mode": "period-residual",
+      "checks": 114,
+      "passed": 114,
+      "failed": [],
+      "aligned": 48,
+      "challengeTotals": {
+        "arbitrary-phase/soft-restrike": {
+          "total": 24,
+          "correct": 22
+        },
+        "amplitude-jump-without-new-key-strike": {
+          "total": 2,
+          "correct": 0
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "mode": "energy",
+      "assertions": 114,
+      "passed": 114,
+      "failed": [],
+      "rows": [
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        }
+      ],
+      "challenges": [
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 0,
+          "amp": 0.04,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 0,
+          "amp": 0.08,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 0,
+          "amp": 0.15,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 1.5707963267948966,
+          "amp": 0.04,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 1.5707963267948966,
+          "amp": 0.08,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 1.5707963267948966,
+          "amp": 0.15,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 3.141592653589793,
+          "amp": 0.04,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 3.141592653589793,
+          "amp": 0.08,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 3.141592653589793,
+          "amp": 0.15,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 4.71238898038469,
+          "amp": 0.04,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 4.71238898038469,
+          "amp": 0.08,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 4.71238898038469,
+          "amp": 0.15,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "amplitude-jump-without-new-key-strike",
+          "sr": 44100,
+          "expected": 1,
+          "observed": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 22050,
+              "ms": 500,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 0,
+          "amp": 0.04,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 0,
+          "amp": 0.08,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 0,
+          "amp": 0.15,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 1.5707963267948966,
+          "amp": 0.04,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 1.5707963267948966,
+          "amp": 0.08,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 1.5707963267948966,
+          "amp": 0.15,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 3.141592653589793,
+          "amp": 0.04,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 3.141592653589793,
+          "amp": 0.08,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 3.141592653589793,
+          "amp": 0.15,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 4.71238898038469,
+          "amp": 0.04,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 4.71238898038469,
+          "amp": 0.08,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 4.71238898038469,
+          "amp": 0.15,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "amplitude-jump-without-new-key-strike",
+          "sr": 48000,
+          "expected": 1,
+          "observed": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 24000,
+              "ms": 500,
+              "note": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "period-residual",
+      "assertions": 114,
+      "passed": 114,
+      "failed": [],
+      "rows": [
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 55,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 60,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 64,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 44100,
+          "n": 69,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 55,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 60,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 64,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.15,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.15,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.25,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.25,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.5,
+          "noise": 0,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        },
+        {
+          "sr": 48000,
+          "n": 69,
+          "gap": 0.5,
+          "noise": 0.005,
+          "expected": 3,
+          "observed": 3,
+          "ok": true,
+          "maxErrorMs": 0
+        }
+      ],
+      "challenges": [
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 0,
+          "amp": 0.04,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 0,
+          "amp": 0.08,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 0,
+          "amp": 0.15,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 1.5707963267948966,
+          "amp": 0.04,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 1.5707963267948966,
+          "amp": 0.08,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 1.5707963267948966,
+          "amp": 0.15,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 3.141592653589793,
+          "amp": 0.04,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 3.141592653589793,
+          "amp": 0.08,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 3.141592653589793,
+          "amp": 0.15,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 4.71238898038469,
+          "amp": 0.04,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 4.71238898038469,
+          "amp": 0.08,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 44100,
+          "phase": 4.71238898038469,
+          "amp": 0.15,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 17640,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "amplitude-jump-without-new-key-strike",
+          "sr": 44100,
+          "expected": 1,
+          "observed": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 8820,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 22050,
+              "ms": 500,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 0,
+          "amp": 0.04,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 0,
+          "amp": 0.08,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 0,
+          "amp": 0.15,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 1.5707963267948966,
+          "amp": 0.04,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 1.5707963267948966,
+          "amp": 0.08,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 1.5707963267948966,
+          "amp": 0.15,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 3.141592653589793,
+          "amp": 0.04,
+          "observed": 1,
+          "expected": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 3.141592653589793,
+          "amp": 0.08,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 3.141592653589793,
+          "amp": 0.15,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 4.71238898038469,
+          "amp": 0.04,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 4.71238898038469,
+          "amp": 0.08,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "arbitrary-phase/soft-restrike",
+          "sr": 48000,
+          "phase": 4.71238898038469,
+          "amp": 0.15,
+          "observed": 2,
+          "expected": 2,
+          "correct": true,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 19200,
+              "ms": 400,
+              "note": 60
+            }
+          ]
+        },
+        {
+          "type": "amplitude-jump-without-new-key-strike",
+          "sr": 48000,
+          "expected": 1,
+          "observed": 2,
+          "correct": false,
+          "events": [
+            {
+              "sample": 9600,
+              "ms": 200,
+              "note": 60
+            },
+            {
+              "sample": 24000,
+              "ms": 500,
+              "note": 60
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
